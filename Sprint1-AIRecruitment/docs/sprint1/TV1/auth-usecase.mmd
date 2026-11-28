@@ -1,0 +1,17 @@
+flowchart TD
+  G[Guest] --> R((Đăng ký tài khoản))
+  G --> L((Đăng nhập))
+  C[Candidate] --> P((Quản lý hồ sơ cá nhân))
+  C --> J((Lưu tin / Ứng tuyển))
+  R --> D{Thông tin hợp lệ?}
+  D -->|Có| A[Tạo User role Candidate]
+  D -->|Không| E[Trả lỗi validation]
+  L --> V{Thông tin xác thực đúng?}
+  V -->|Có| T[Phát hành JWT]
+  V -->|Không| F[401 Unauthorized]
+  T --> Z[Backend kiểm tra token + role ở mỗi API]
+  Z --> Q{Đủ quyền?}
+  Q -->|Có| OK[Cho phép thao tác]
+  Q -->|Không| NO[403 Forbidden]
+  AD[Admin] --> AP((Quản trị / duyệt vai trò))
+  AP --> Z

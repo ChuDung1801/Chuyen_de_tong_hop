@@ -1,0 +1,18 @@
+sequenceDiagram
+  actor User as Guest/Candidate
+  participant UI as React Frontend
+  participant API as ASP.NET Core API
+  participant DB as SQL Server
+  User->>UI: Nhập email + password
+  UI->>API: POST /api/auth/login
+  API->>DB: Tìm tài khoản theo email
+  DB-->>API: User + PasswordHash + Role + IsActive
+  API->>API: Verify password hash và trạng thái
+  alt Hợp lệ
+    API-->>UI: JWT + thông tin tài khoản
+    UI->>API: Gọi API với Bearer token
+    API->>API: Validate JWT + Authorization policy
+    API-->>UI: Dữ liệu được phép truy cập
+  else Không hợp lệ
+    API-->>UI: 401 / thông báo lỗi chung
+  end

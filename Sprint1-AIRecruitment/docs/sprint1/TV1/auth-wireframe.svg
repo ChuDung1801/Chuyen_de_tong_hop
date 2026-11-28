@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820">
+    <defs><style>
+    .bg{fill:#f4f7fb} .nav{fill:#172554} .card{fill:#ffffff;stroke:#d7deea;stroke-width:2}
+    .blue{fill:#2563eb} .muted{fill:#64748b} .title{font:700 30px Arial;fill:#0f172a}
+    .sub{font:16px Arial;fill:#64748b} .navtext{font:600 17px Arial;fill:#ffffff}
+    .h{font:700 20px Arial;fill:#0f172a} .t{font:16px Arial;fill:#334155}
+    .small{font:14px Arial;fill:#64748b} .line{stroke:#dbe3ef;stroke-width:2}
+    .btn{fill:#2563eb} .btntext{font:600 15px Arial;fill:#ffffff}
+    .input{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5}
+    </style></defs><rect class="bg" width="1280" height="820"/>
+    <rect class="nav" x="0" y="0" width="1280" height="76"/>
+    <text class="navtext" x="42" y="48">AI Recruitment Platform</text>
+    <text class="navtext" x="1000" y="48">Dashboard　 Hồ sơ　 Đăng xuất</text>
+    <text class="title" x="48" y="135">Đăng nhập và tạo tài khoản</text><text class="sub" x="48" y="166">Phác thảo màn hình xác thực tài khoản</text>
+<rect class="card" x="90" y="220" width="500" height="500" rx="14"/>
+<text class="h" x="114" y="258">Đăng nhập</text>
+<text class="small" x="114" y="290">Email</text><rect class="input" x="114" y="300" width="452" height="38" rx="6"/>
+<text class="small" x="114" y="352">Mật khẩu</text><rect class="input" x="114" y="362" width="452" height="38" rx="6"/>
+<rect class="btn" x="114" y="398" width="230" height="42" rx="8"/><text class="btntext" x="132" y="425">Đăng nhập</text>
+<text class="t" x="114" y="482">Quên mật khẩu?</text>
+<text class="t" x="114" y="516">Chưa có tài khoản? Đăng ký</text>
+<rect class="card" x="690" y="220" width="500" height="500" rx="14"/>
+<text class="h" x="714" y="258">Đăng ký ứng viên</text>
+<text class="small" x="714" y="290">Họ và tên</text><rect class="input" x="714" y="300" width="452" height="38" rx="6"/>
+<text class="small" x="714" y="352">Email</text><rect class="input" x="714" y="362" width="452" height="38" rx="6"/>
+<text class="small" x="714" y="414">Mật khẩu</text><rect class="input" x="714" y="424" width="452" height="38" rx="6"/>
+<text class="small" x="714" y="476">Xác nhận mật khẩu</text><rect class="input" x="714" y="486" width="452" height="38" rx="6"/>
+<rect class="btn" x="714" y="522" width="230" height="42" rx="8"/><text class="btntext" x="732" y="549">Tạo tài khoản</text>
+<text class="t" x="714" y="606">Ghi chú: role mặc định Candidate</text>
+<text class="small" x="48" y="790">Wireframe phân tích Sprint 1 — bố cục minh họa, chưa phải giao diện cuối cùng.</text></svg>

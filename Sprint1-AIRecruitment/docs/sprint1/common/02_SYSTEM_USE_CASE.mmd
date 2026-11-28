@@ -1,0 +1,31 @@
+flowchart LR
+    Guest[Guest]
+    Candidate[Candidate]
+    Recruiter[Verified Recruiter]
+    Admin[Admin]
+    AI[AI Service]
+    subgraph SYS[AI Recruitment Platform]
+      UC1((Xem và tìm việc))
+      UC2((Đăng ký / đăng nhập))
+      UC3((Quản lý hồ sơ và CV))
+      UC4((Lưu tin và ứng tuyển))
+      UC5((Theo dõi trạng thái))
+      UC6((Quản lý công ty và tin))
+      UC7((Xử lý ứng viên / phỏng vấn))
+      UC8((AI Matching / Recommendation))
+      UC9((Quản trị và Dashboard))
+      UC10((Xét duyệt quyền Recruiter))
+    end
+    Guest --> UC1
+    Guest --> UC2
+    Candidate --> UC2
+    Candidate --> UC3
+    Candidate --> UC4
+    Candidate --> UC5
+    Candidate --> UC8
+    Recruiter --> UC6
+    Recruiter --> UC7
+    Recruiter --> UC8
+    Admin --> UC9
+    Admin --> UC10
+    AI --> UC8

@@ -1,0 +1,90 @@
+erDiagram
+  USER ||--o| CANDIDATE_PROFILE : owns
+  USER ||--o| RECRUITER_PROFILE : owns
+  USER ||--o{ COMPANY : manages
+  USER ||--o{ JOB : creates
+  CANDIDATE_PROFILE ||--o{ CV : uploads
+  COMPANY o|--o{ JOB : publishes
+  CANDIDATE_PROFILE ||--o{ SAVED_JOB : saves
+  JOB ||--o{ SAVED_JOB : bookmarked
+  CANDIDATE_PROFILE ||--o{ JOB_APPLICATION : submits
+  JOB ||--o{ JOB_APPLICATION : receives
+  CV o|--o{ JOB_APPLICATION : attached
+  JOB_APPLICATION ||--o{ INTERVIEW : schedules
+  CV ||--o{ CV_ANALYSIS : analyzed
+  CV ||--o{ MATCH_RESULT : compared
+  JOB ||--o{ MATCH_RESULT : compared
+  AI_MODEL_VERSION o|--o{ MATCH_RESULT : produces
+
+  USER {
+    int Id PK
+    string Email UK
+    string PasswordHash
+    string Role
+    bool IsActive
+  }
+  CANDIDATE_PROFILE {
+    int Id PK
+    int UserId FK
+    string FullName
+    string SkillsCsv
+  }
+  RECRUITER_PROFILE {
+    int Id PK
+    int UserId FK
+    string FullName
+    string Position
+  }
+  CV {
+    int Id PK
+    int CandidateProfileId FK
+    string OriginalFileName
+    string StoragePath
+  }
+  COMPANY {
+    int Id PK
+    int OwnerUserId FK
+    string Name
+  }
+  JOB {
+    int Id PK
+    int CompanyId FK
+    int CreatedByUserId FK
+    string Title
+    bool IsPublished
+  }
+  SAVED_JOB {
+    int Id PK
+    int CandidateProfileId FK
+    int JobId FK
+  }
+  JOB_APPLICATION {
+    int Id PK
+    int CandidateProfileId FK
+    int JobId FK
+    int CVId FK
+    string Status
+  }
+  INTERVIEW {
+    int Id PK
+    int ApplicationId FK
+    datetime ScheduledAtUtc
+  }
+  CV_ANALYSIS {
+    int Id PK
+    int CVId FK
+    string ParserVersion
+    string Status
+  }
+  MATCH_RESULT {
+    long Id PK
+    int CVId FK
+    int JobId FK
+    int AIModelVersionId FK
+    decimal MatchScore
+  }
+  AI_MODEL_VERSION {
+    int Id PK
+    string Version UK
+    string Algorithm
+  }

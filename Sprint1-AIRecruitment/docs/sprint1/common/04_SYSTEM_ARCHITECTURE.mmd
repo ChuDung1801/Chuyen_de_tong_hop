@@ -1,0 +1,10 @@
+flowchart TB
+  U[Guest / Candidate / Recruiter / Admin] --> FE[React + TypeScript]
+  FE -->|HTTP JSON| API[ASP.NET Core Web API\nPresentation]
+  API --> APP[Application Layer\nUse cases / DTOs / Interfaces]
+  APP --> DOM[Domain Layer\nEntities / Business rules]
+  APP --> INF[Infrastructure Layer\nEF Core / Repositories / Clients]
+  INF --> DB[(SQL Server)]
+  INF --> AIS[FastAPI AI Service]
+  AIS --> MODELS[(Model artifacts / reference data)]
+  API --> DOC[Swagger / Health endpoint]
